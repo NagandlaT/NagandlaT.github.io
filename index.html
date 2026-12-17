@@ -374,7 +374,7 @@
 <section id="projects" class="container">
   <p class="eyebrow">Projects</p>
   <h2>Selected work</h2>
-  <p class="section-intro">Agents, evaluation, and retrieval systems running in production, plus hackathon and earlier ML work.</p>
+  <p class="section-intro">Agents, evaluation, and retrieval systems running in production, plus a full-stack AI side project, hackathon and earlier ML work.</p>
 
   <div class="projects">
     <article class="card featured reveal">
@@ -392,6 +392,25 @@
           <div class="metric"><b class="grad-text">~90%</b><span>answer accuracy</span></div>
           <div class="metric"><b class="grad-text">200+</b><span>eval questions</span></div>
           <div class="metric"><b class="grad-text">13+</b><span>agent tools</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card featured reveal">
+      <div class="card-top"><span class="card-kind">Full-Stack AI · Side Project</span><span class="card-badge">Gmail + LLM</span></div>
+      <div class="featured-grid">
+        <div>
+          <h3>SubMind, an AI subscription finder</h3>
+          <p style="margin-top:.6rem">Signs in with Google, scans Gmail read-only for receipts, renewals and free-trial emails, and uses an LLM with strict JSON-schema output to extract the merchant, price, billing cycle and next charge date. Emails from the same service merge into one subscription, and a dashboard shows monthly and yearly spend, upcoming charges and trials about to convert. A rule-based detector takes over when the AI is unavailable.</p>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">OpenAI</span><span class="tag">Gmail API</span><span class="tag">OAuth 2.0</span><span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="metric-list">
+          <div class="metric"><b class="grad-text">39</b><span>automated tests</span></div>
+          <div class="metric"><b class="grad-text">2</b><span>detectors: AI + rules</span></div>
+          <div class="metric"><b class="grad-text">Read-only</b><span>Gmail access</span></div>
+          <div class="metric"><b class="grad-text">0</b><span>emails analyzed twice</span></div>
         </div>
       </div>
     </article>

@@ -51,6 +51,11 @@ Software developer with an **M.S. in Computer Science** (University of Alabama a
 
 Production agent with 13+ tools, a 200+ question eval set (~90% accuracy), and full tool-call tracing.
 
+### 📬 SubMind, AI Subscription Finder
+> FastAPI · Next.js · PostgreSQL · OpenAI · Gmail API · OAuth 2.0
+
+Scans Gmail (read-only) for receipts, renewals and trial emails, extracts price, billing cycle and next charge date with LLM structured output (rule-based fallback), and shows monthly spend, upcoming charges and expiring trials. 39 tests, CI on Postgres.
+
 ### 🛡️ Multi-Domain AI Support Triage Agent (HackerRank Hackathon)
 > Python · scikit-learn · Anthropic Claude API
 
