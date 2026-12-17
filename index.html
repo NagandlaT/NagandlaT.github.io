@@ -3,556 +3,533 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tejaswini Nagandla — AI & ML Developer</title>
+<title>Tejaswini Nagandla | Software Developer, AI & Full-Stack</title>
+<meta name="description" content="Tejaswini Nagandla: software developer building agentic AI systems and full-stack .NET applications on Azure." />
+<meta property="og:title" content="Tejaswini Nagandla | Software Developer, AI & Full-Stack" />
+<meta property="og:description" content="Agentic AI, LLM evaluation, and full-stack Blazor/.NET on Azure." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2310b981'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'>TN</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --teal-50: #E1F5EE;
-    --teal-100: #9FE1CB;
-    --teal-200: #5DCAA5;
-    --teal-400: #1D9E75;
-    --teal-600: #0F6E56;
-    --teal-800: #085041;
-    --teal-900: #04342C;
-
-    --ink: #1a1a18;
-    --muted: #5a5a56;
-    --faint: #8a8a84;
-    --line: rgba(0,0,0,0.1);
-    --surface: #f7f6f2;
-    --card: #ffffff;
-    --bg: #fafaf7;
-
-    --sans: 'Space Grotesk', sans-serif;
-    --mono: 'Space Mono', monospace;
-    --radius: 8px;
-    --radius-lg: 12px;
+    --bg: #0a0c10;
+    --bg-2: #0f1218;
+    --card: rgba(255,255,255,0.035);
+    --card-hover: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.16);
+    --ink: #eef1f5;
+    --muted: #a3acb9;
+    --faint: #6b7584;
+    --accent: #34d399;
+    --accent-2: #22d3ee;
+    --accent-ink: #052e22;
+    --grad: linear-gradient(120deg, #34d399 0%, #22d3ee 55%, #818cf8 100%);
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --r: 14px;
+    --r-lg: 20px;
   }
 
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
     font-family: var(--sans);
     background: var(--bg);
     color: var(--ink);
-    line-height: 1.7;
-    font-size: 15px;
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+  a { color: inherit; }
+  ::selection { background: rgba(52,211,153,0.3); }
+
+  /* background glow + grid */
+  .bg-fx {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(600px 400px at 15% -5%, rgba(52,211,153,0.16), transparent 70%),
+      radial-gradient(700px 500px at 95% 10%, rgba(129,140,248,0.14), transparent 70%),
+      radial-gradient(500px 400px at 50% 110%, rgba(34,211,238,0.08), transparent 70%);
+  }
+  .bg-fx::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 65%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 65%);
+    opacity: 0.5;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
 
   /* ── NAV ── */
   nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 3rem;
-    border-bottom: 0.5px solid var(--line);
-    background: var(--card);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: rgba(10,12,16,0.7);
+    border-bottom: 1px solid var(--line);
   }
-  .nav-name {
-    font-family: var(--mono);
-    font-size: 15px;
-    letter-spacing: -0.3px;
-    color: var(--ink);
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.3px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 9px; background: var(--grad);
+    display: grid; place-items: center; color: var(--accent-ink); font-size: 13px; font-weight: 800;
   }
-  .nav-name span { color: var(--teal-400); }
-  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links { display: flex; align-items: center; gap: 0.25rem; }
   .nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    letter-spacing: 0.3px;
+    font-size: 14px; color: var(--muted); text-decoration: none;
+    padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s;
   }
-  .nav-links a:hover { color: var(--teal-400); }
-  .nav-cta {
-    font-size: 12px !important;
-    padding: 6px 14px;
-    border: 0.5px solid var(--teal-400);
-    border-radius: var(--radius);
-    color: var(--teal-600) !important;
-    transition: background 0.2s !important;
-  }
-  .nav-cta:hover { background: var(--teal-50) !important; color: var(--teal-600) !important; }
-
-  /* ── LAYOUT ── */
-  .container { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
-  section { padding: 5rem 0; border-bottom: 0.5px solid var(--line); }
+  .nav-links a:hover { color: var(--ink); background: var(--card-hover); }
+  .nav-links .nav-cta { color: var(--accent-ink); background: var(--accent); font-weight: 600; margin-left: 0.5rem; }
+  .nav-links .nav-cta:hover { background: #6ee7b7; color: var(--accent-ink); }
 
   /* ── HERO ── */
-  .hero { padding: 6rem 0 5rem; }
-  .hero-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--teal-400);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .hero { padding-top: 6.5rem; padding-bottom: 4.5rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted);
+    padding: 6px 14px 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: var(--card); margin-bottom: 1.75rem;
   }
-  .hero-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--teal-400);
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; }
+  .pulse::after {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid var(--accent); opacity: 0; animation: ping 2s ease-out infinite;
   }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
   h1 {
-    font-family: var(--mono);
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    line-height: 1.12;
-    letter-spacing: -1px;
-    margin-bottom: 1.5rem;
-    font-weight: 700;
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    line-height: 1.04; letter-spacing: -2.5px; font-weight: 800; margin-bottom: 1.5rem;
   }
-  h1 .accent { color: var(--teal-400); }
-  h1 .dim { color: var(--faint); font-weight: 400; font-style: italic; }
-  .hero-bio {
-    font-size: 16px;
-    color: var(--muted);
-    max-width: 540px;
-    line-height: 1.85;
-    margin-bottom: 2.5rem;
-  }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 680px; margin-bottom: 2.25rem; }
+  .hero-lead b { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px 22px;
-    border-radius: var(--radius);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s;
-    letter-spacing: 0.2px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    padding: 12px 22px; border-radius: 12px; transition: transform .15s, background .2s, border-color .2s;
   }
-  .btn-primary {
-    background: var(--teal-600);
-    color: #fff;
-    border: none;
-  }
-  .btn-primary:hover { background: var(--teal-800); }
-  .btn-outline {
-    background: transparent;
-    color: var(--ink);
-    border: 0.5px solid var(--line);
-  }
-  .btn-outline:hover { border-color: var(--teal-400); color: var(--teal-600); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: #fff; }
+  .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); background: var(--card); }
+  .btn-ghost:hover { border-color: var(--accent); }
 
-  /* ── SECTION LABELS ── */
-  .section-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4rem;
   }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 0.5px;
-    background: var(--line);
-  }
-
-  /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
-  .about-text { font-size: 15px; color: var(--muted); line-height: 1.9; }
-  .about-text p + p { margin-top: 1rem; }
-  .about-meta { display: flex; flex-direction: column; gap: 0.75rem; }
-  .meta-item {
-    padding: 1rem 1.25rem;
-    border: 0.5px solid var(--line);
-    border-radius: var(--radius);
+  .stat {
+    padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: var(--r);
     background: var(--card);
-    border-left: 2px solid var(--teal-200);
   }
-  .meta-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--teal-400);
-    margin-bottom: 5px;
+  .stat-num { font-size: 1.9rem; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+  /* ── SECTIONS ── */
+  section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
   }
-  .meta-value { font-size: 13px; font-weight: 500; line-height: 1.5; }
-  .meta-value small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -1.2px; line-height: 1.15; font-weight: 750; margin-bottom: 1rem; }
+  .section-intro { color: var(--muted); max-width: 640px; margin-bottom: 3rem; }
+
+  /* ── EXPERIENCE ── */
+  .job {
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card);
+    padding: 2rem; position: relative; overflow: hidden;
+  }
+  .job::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 2px; background: var(--grad); }
+  .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  .job-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.4px; }
+  .job-org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .job-org b { color: var(--accent); font-weight: 600; }
+  .chip-date {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap;
+  }
+  .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .track { padding: 1.5rem; border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); }
+  .track-title { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1rem; margin-bottom: 0.35rem; }
+  .track-title .ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(52,211,153,0.12); color: var(--accent); }
+  .track-title .ico svg { width: 16px; height: 16px; }
+  .track-sub { font-size: 13px; color: var(--faint); margin-bottom: 1.1rem; }
+  .track ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .track li { font-size: 14.5px; color: var(--muted); padding-left: 1.2rem; position: relative; line-height: 1.65; }
+  .track li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent);
+  }
+  .track li b { color: var(--ink); font-weight: 600; }
 
   /* ── PROJECTS ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--line);
-    border: 0.5px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .card {
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card);
+    padding: 1.75rem; display: flex; flex-direction: column; gap: 0.85rem;
+    transition: border-color .25s, background .25s, transform .25s;
   }
-  .project-card {
-    background: var(--card);
-    padding: 1.75rem;
-    transition: background 0.2s;
-    position: relative;
-  }
-  .project-card:hover { background: var(--teal-50); }
-  .project-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--teal-600);
-    margin-bottom: 0.8rem;
-    display: inline-block;
-    padding: 3px 8px;
-    background: var(--teal-50);
-    border-radius: 4px;
-  }
-  .project-title {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-    line-height: 1.3;
-    letter-spacing: -0.2px;
-  }
-  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
-  .project-stat {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--teal-600);
-    padding-top: 0.75rem;
-    border-top: 0.5px solid var(--line);
-  }
+  .card:hover { border-color: var(--line-strong); background: var(--card-hover); transform: translateY(-3px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .card-kind { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-2); }
+  .card-badge { font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(52,211,153,0.1); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .card h3 { font-size: 1.2rem; letter-spacing: -0.3px; line-height: 1.3; }
+  .card p { font-size: 14.5px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 0.5rem; }
+  .tag { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+  .card.featured { grid-column: span 2; background: linear-gradient(135deg, rgba(52,211,153,0.08), rgba(129,140,248,0.06)); }
+  .featured-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+  .metric-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .metric { padding: 0.9rem 1rem; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--line); }
+  .metric b { display: block; font-size: 1.35rem; letter-spacing: -0.5px; }
+  .metric span { font-size: 12.5px; color: var(--muted); }
+
+  .subhead { font-size: 13px; font-family: var(--mono); color: var(--faint); letter-spacing: 1.5px; text-transform: uppercase; margin: 3rem 0 1.25rem; }
+  .projects.small { grid-template-columns: repeat(3, 1fr); }
+  .projects.small .card { padding: 1.4rem; }
+  .projects.small h3 { font-size: 1.05rem; }
 
   /* ── SKILLS ── */
-  .skills-groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-  }
-  .skill-group {
-    padding: 1.25rem;
-    border: 0.5px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--card);
-  }
-  .skill-group-title {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--teal-400);
-    margin-bottom: 0.9rem;
-  }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .skill-box { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 1.4rem; }
+  .skill-box h4 { font-size: 14px; font-weight: 650; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 8px; }
+  .skill-box h4::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--grad); }
   .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .skill-tag {
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 0.5px solid var(--line);
-    font-weight: 500;
-    letter-spacing: 0.1px;
-  }
+  .skill-tags span { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); }
+
+  /* ── EDUCATION ── */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .edu-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); padding: 1.75rem; }
+  .edu-card .chip-date { display: inline-block; margin-bottom: 1rem; }
+  .edu-card h3 { font-size: 1.2rem; letter-spacing: -0.3px; }
+  .edu-card .school { color: var(--accent); font-weight: 500; margin: 2px 0 1rem; }
+  .edu-card p { font-size: 14.5px; color: var(--muted); }
+  .edu-card p + p { margin-top: 0.6rem; }
+  .edu-card p b { color: var(--ink); font-weight: 600; }
 
   /* ── CONTACT ── */
-  .contact-block { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .contact-heading {
-    font-family: var(--mono);
-    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
-    margin-bottom: 1rem;
+  .contact {
+    border: 1px solid var(--line-strong); border-radius: 28px; padding: 3.5rem;
+    background: radial-gradient(500px 300px at 0% 0%, rgba(52,211,153,0.16), transparent 70%),
+                radial-gradient(500px 300px at 100% 100%, rgba(129,140,248,0.16), transparent 70%), var(--bg-2);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center;
   }
-  .contact-heading span { color: var(--teal-400); }
-  .contact-sub { font-size: 14px; color: var(--muted); line-height: 1.85; margin-bottom: 1.5rem; }
+  .contact h2 { margin-bottom: 0.75rem; }
+  .contact p { color: var(--muted); margin-bottom: 1.75rem; }
   .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
   .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    padding: 0.9rem 1.1rem;
-    border: 0.5px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--card);
-    transition: border-color 0.2s, color 0.2s;
+    display: flex; align-items: center; gap: 14px; text-decoration: none;
+    padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25);
+    transition: border-color .2s, transform .2s;
   }
-  .contact-link:hover { border-color: var(--teal-400); color: var(--teal-600); }
-  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.6; }
-  .contact-link:hover svg { opacity: 1; }
-  .contact-link-text { color: var(--ink); font-weight: 500; }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(3px); }
+  .contact-link svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+  .contact-link small { display: block; font-size: 12px; color: var(--faint); }
+  .contact-link span { font-size: 14.5px; font-weight: 500; }
 
-  /* ── FOOTER ── */
-  footer {
-    text-align: center;
-    padding: 2.5rem;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--faint);
-    letter-spacing: 0.5px;
-  }
+  footer { padding: 3rem 0; text-align: center; color: var(--faint); font-size: 13px; }
 
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .pulse::after { animation: none; }
+    html { scroll-behavior: auto; }
   }
-  .hero-eyebrow { animation: fadeUp 0.5s ease both; }
-  h1            { animation: fadeUp 0.6s 0.1s ease both; }
-  .hero-bio     { animation: fadeUp 0.6s 0.2s ease both; }
-  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
 
   /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .tracks, .featured-grid, .contact, .edu { grid-template-columns: 1fr; }
+    .projects.small, .skills { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 640px) {
-    nav { padding: 1rem 1.25rem; }
-    .nav-links { gap: 1rem; }
-    .container { padding: 0 1.25rem; }
-    section { padding: 3rem 0; }
-    .hero { padding: 3.5rem 0 3rem; }
-    .about-grid,
-    .projects-grid,
-    .contact-block { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding-top: 4rem; padding-bottom: 3rem; }
+    h1 { letter-spacing: -1.5px; }
+    h1 br { display: none; }
+    .stat-num { font-size: 1.45rem; }
+    .stat { padding: 1rem; }
+    section { padding-top: 4rem; padding-bottom: 4rem; }
+    .projects, .projects.small, .skills { grid-template-columns: 1fr; }
+    .card.featured { grid-column: auto; }
+    .job, .contact { padding: 1.5rem; }
+    .metric-list { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"></div>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-name">T.<span>Nagandla</span></div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+  <div class="container nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">TN</span>Tejaswini Nagandla</a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
   </div>
 </nav>
 
+<main id="top">
+
 <!-- HERO -->
-<div class="container">
-  <div class="hero">
-    <p class="hero-eyebrow">AI &amp; ML Specialist · Software Developer</p>
-    <h1>
-      Turning data<br>
-      into <span class="accent">intelligent</span><br>
-      <span class="dim">solutions.</span>
-    </h1>
-    <p class="hero-bio">
-      Entry-level developer with an M.S. in Computer Science, passionate about building scalable NLP systems, ML pipelines, and cloud-powered applications that deliver measurable results.
-    </p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">View projects</a>
-      <a href="Resume_Tejaswini.pdf" download class="btn btn-outline">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+<header class="container hero">
+  <div class="pill"><span class="pulse"></span>Open to software engineering and AI roles</div>
+  <h1>I build <span class="grad-text">AI agents</span><br>and full-stack apps<br>that ship to production.</h1>
+  <p class="hero-lead">
+    Software developer with an <b>M.S. in Computer Science</b>. I build, evaluate, and deploy LLM agents with
+    <b>LangGraph, Azure OpenAI, Azure AI Foundry, MCP tools, and hybrid RAG</b>, and I ship features on
+    <b>.NET 10, Blazor, SQL Server, and Microsoft 365</b> for certification portals serving 16,000+ companies in 130+ countries.
+  </p>
+  <div class="actions">
+    <a href="#experience" class="btn btn-primary">See my work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a href="Resume_Tejaswini.pdf" download class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download resume
+    </a>
+    <a href="https://github.com/NagandlaT" target="_blank" rel="noopener" class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal"><div class="stat-num grad-text">16,000+</div><div class="stat-label">companies served by the portals I build on</div></div>
+    <div class="stat reveal"><div class="stat-num grad-text">~90%</div><div class="stat-label">answer accuracy on a 200+ question agent eval set</div></div>
+    <div class="stat reveal"><div class="stat-num grad-text">20 → 5 min</div><div class="stat-label">initial review time with LLM application triage</div></div>
+    <div class="stat reveal"><div class="stat-num grad-text">8s → 1.5s</div><div class="stat-label">key page loads after SQL Server tuning</div></div>
+  </div>
+</header>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="container">
+  <p class="eyebrow">Experience</p>
+  <h2>Where I've been building</h2>
+  <p class="section-intro">I own work from requirements to production across two tracks: agentic AI systems and the full-stack platforms that run halal certification worldwide.</p>
+
+  <article class="job reveal">
+    <div class="job-head">
+      <div>
+        <div class="job-title">Software Developer, AI &amp; Full-Stack</div>
+        <div class="job-org"><b>IFANCA</b> · Remote</div>
+      </div>
+      <span class="chip-date">June 2024 to Present</span>
+    </div>
+
+    <div class="tracks">
+      <div class="track">
+        <div class="track-title">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/></svg></span>
+          AI Engineering
+        </div>
+        <div class="track-sub">Tayyib agentic HR assistant · automated application triage</div>
+        <ul>
+          <li>Built <b>Tayyib</b>, an agentic HR assistant used by <b>50+ employees</b>, with LangGraph and Azure OpenAI. One agent picks from <b>13+ SharePoint tools</b> to answer PTO, benefits, 403(b), training, and policy questions, cutting routine HR emails by <b>~40%</b>.</li>
+          <li>Built an <b>evaluation harness</b> of 200+ real HR questions with LLM-as-judge scoring (<b>~90% accuracy</b>), run before every release to tune tools, prompts, and retrieval.</li>
+          <li>Implemented conversational leave requests: the agent extracts dates, asks for missing fields, and writes validated records to SharePoint with <b>structured outputs (JSON Schema)</b>.</li>
+          <li>Built the policy Q&amp;A pipeline: PDFs to Markdown, header-aware chunking, Azure OpenAI embeddings in FAISS, and <b>hybrid BM25 + vector retrieval</b> with MMR.</li>
+          <li>Added identity-aware prompts and least-privilege tool sets, <b>agent tracing</b> of every query and tool call, and self-correction for malformed tool calls.</li>
+          <li>Automated halal application triage with an LLM pipeline that writes reviewer briefs via Microsoft Graph, cutting initial review from <b>~20 to ~5 minutes</b>.</li>
+          <li>Deployed on Azure AI Foundry, App Service, Functions, and containers, with pytest suites as release gates in GitHub Actions.</li>
+        </ul>
+      </div>
+
+      <div class="track">
+        <div class="track-title">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3-3 3M13 15h4"/></svg></span>
+          Full-Stack Development
+        </div>
+        <div class="track-sub">HalalConnect customer portal · iDataHub operations platform</div>
+        <ul>
+          <li>Shipped features for <b>HalalConnect</b>, a certification portal serving <b>16,000+ companies in 130+ countries</b> with 20,000+ applications processed, in Blazor/.NET and DevExpress.</li>
+          <li>Developed <b>7 iDataHub modules</b> for the back-office system behind every portal request, plus a Workflow Center for task assignment and approvals.</li>
+          <li>Integrated SharePoint Online through <b>Microsoft Graph</b>, added Azure AD auth with role-based menus, and built AI summarization and form autofill with Azure OpenAI.</li>
+          <li>Tuned SQL Server queries and stored procedures, cutting key page loads from <b>~8s to ~1.5s</b>; wrote xUnit/NUnit unit and integration tests.</li>
+          <li>Used Azure Monitor alerts and <b>KQL</b> in Log Analytics and App Insights to fix live API issues, cutting upload failures by <b>~60%</b>.</li>
+          <li>Built iDataHub's card-based design system and Workflow Dashboard, wrote its 77-page user manual, and built BI dashboards.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container">
+  <p class="eyebrow">Projects</p>
+  <h2>Selected work</h2>
+  <p class="section-intro">Agents, evaluation, and retrieval systems running in production, plus hackathon and earlier ML work.</p>
+
+  <div class="projects">
+    <article class="card featured reveal">
+      <div class="card-top"><span class="card-kind">Agentic AI · Production</span><span class="card-badge">50+ employees</span></div>
+      <div class="featured-grid">
+        <div>
+          <h3>Tayyib, an agentic HR assistant</h3>
+          <p style="margin-top:.6rem">A single LangGraph agent that chooses among 13+ SharePoint tools to answer HR questions and file leave requests in conversation. Hybrid BM25 + vector retrieval keeps exact terms like "403(b)" matching, an eval set gates every release, and tracing logs every tool call for debugging.</p>
+          <div class="tags">
+            <span class="tag">LangGraph</span><span class="tag">Azure OpenAI</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">JSON Schema</span><span class="tag">Flask</span><span class="tag">Azure AI Foundry</span>
+          </div>
+        </div>
+        <div class="metric-list">
+          <div class="metric"><b class="grad-text">~40%</b><span>fewer routine HR emails</span></div>
+          <div class="metric"><b class="grad-text">~90%</b><span>answer accuracy</span></div>
+          <div class="metric"><b class="grad-text">200+</b><span>eval questions</span></div>
+          <div class="metric"><b class="grad-text">13+</b><span>agent tools</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-kind">Hackathon · HackerRank</span><span class="card-badge">0 hallucinations</span></div>
+      <h3>Multi-Domain AI Support Triage Agent</h3>
+      <p>A deterministic 5-stage agentic pipeline (pre-check, classify, retrieve, decide, respond) with domain-scoped TF-IDF retrieval and prompt-injection detection that screens adversarial inputs before the agent acts. Evaluated on 29 live tickets across three domains.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Claude API</span><span class="tag">Prompt security</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-kind">LLM Pipeline · Production</span><span class="card-badge">4x faster review</span></div>
+      <h3>Halal Application Triage</h3>
+      <p>An LLM pipeline that turns each certification submission into a reviewer brief, flagging alcohol, pork, slaughtered materials, and certificate coverage gaps, then delivers it through Microsoft Graph.</p>
+      <div class="tags"><span class="tag">Azure OpenAI</span><span class="tag">Microsoft Graph</span><span class="tag">Python</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-kind">Full-Stack · Production</span><span class="card-badge">130+ countries</span></div>
+      <h3>HalalConnect Customer Portal</h3>
+      <p>Customer-facing certification portal with shipment and country-specific certificate requests, plus plant, product, ingredient, and invoice management. Over 20,000 applications processed.</p>
+      <div class="tags"><span class="tag">Blazor</span><span class="tag">.NET</span><span class="tag">DevExpress</span><span class="tag">SQL Server</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-kind">Full-Stack · Internal</span><span class="card-badge">7 modules</span></div>
+      <h3>iDataHub Operations Platform</h3>
+      <p>The back-office system that processes every portal request: company, product, ingredient, certificate, audit, and invoice modules, a Workflow Center for approvals, a card-based design system, and AI form autofill.</p>
+      <div class="tags"><span class="tag">Blazor</span><span class="tag">Azure AD</span><span class="tag">SharePoint</span><span class="tag">Power BI</span></div>
+    </article>
+  </div>
+
+  <p class="subhead">Earlier ML &amp; data work</p>
+  <div class="projects small">
+    <article class="card reveal">
+      <span class="card-kind">Machine Learning</span>
+      <h3>Customer Churn Prediction</h3>
+      <p>Logistic regression, decision trees, and neural networks tuned with grid search, with ROC and precision-recall analysis in Tableau.</p>
+      <div class="tags"><span class="tag">91.71% accuracy</span><span class="tag">scikit-learn</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="card-kind">Computer Vision</span>
+      <h3>MRI Tumor Detection (U-Net)</h3>
+      <p>U-Net segmentation for MRI scans with normalization and resizing that improved accuracy and cut training time.</p>
+      <div class="tags"><span class="tag">90% accuracy</span><span class="tag">TensorFlow</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="card-kind">Data Engineering</span>
+      <h3>Smart City Data Pipeline</h3>
+      <p>Real-time ingestion of GPS, traffic, and weather data with Kafka and Spark, containerized with Docker and queried through AWS Glue and Athena.</p>
+      <div class="tags"><span class="tag">Kafka</span><span class="tag">Spark</span><span class="tag">AWS</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container">
+  <p class="eyebrow">Skills</p>
+  <h2>Tools I work with</h2>
+  <p class="section-intro">AI-first day to day with Claude Code and GitHub Copilot, on a C#/.NET and Python core.</p>
+  <div class="skills">
+    <div class="skill-box reveal"><h4>Languages</h4><div class="skill-tags"><span>C#</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>KQL</span><span>HTML/CSS</span></div></div>
+    <div class="skill-box reveal"><h4>AI &amp; Agents</h4><div class="skill-tags"><span>LangGraph</span><span>LangChain</span><span>MCP</span><span>Azure OpenAI</span><span>Azure AI Foundry</span><span>Microsoft.Extensions.AI</span><span>RAG</span><span>FAISS</span><span>BM25</span><span>Tool Calling</span><span>Structured Outputs</span><span>LLM-as-Judge Evals</span><span>Agent Tracing</span></div></div>
+    <div class="skill-box reveal"><h4>Frameworks &amp; UI</h4><div class="skill-tags"><span>.NET 10</span><span>ASP.NET Core</span><span>Blazor</span><span>DevExpress</span><span>React</span><span>Angular</span><span>Flask</span><span>Spring Boot</span></div></div>
+    <div class="skill-box reveal"><h4>Azure &amp; Microsoft 365</h4><div class="skill-tags"><span>App Service</span><span>Functions</span><span>Container Apps</span><span>Azure Monitor</span><span>App Insights</span><span>Log Analytics</span><span>Entra ID</span><span>Microsoft Graph</span><span>SharePoint Online</span></div></div>
+    <div class="skill-box reveal"><h4>Data &amp; ML</h4><div class="skill-tags"><span>SQL Server</span><span>SQLite</span><span>Databricks</span><span>scikit-learn</span><span>TensorFlow</span><span>Spark</span><span>Kafka</span><span>Power BI</span></div></div>
+    <div class="skill-box reveal"><h4>Testing &amp; Delivery</h4><div class="skill-tags"><span>xUnit/NUnit</span><span>pytest</span><span>Playwright</span><span>Selenium</span><span>GitHub Actions</span><span>Git</span><span>REST API design</span><span>RBAC</span><span>Claude Code</span><span>GitHub Copilot</span></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="container">
+  <p class="eyebrow">Education</p>
+  <h2>Academic background</h2>
+  <div class="edu" style="margin-top:2.5rem">
+    <div class="edu-card reveal">
+      <span class="chip-date">Jan 2023 to Aug 2024</span>
+      <h3>M.S., Computer Science</h3>
+      <div class="school">University of Alabama at Birmingham</div>
+      <p><b>Graduated with highest distinction.</b> $35K in academic excellence scholarships, Student Tech Club President, and mentor to new students.</p>
+      <p>Coursework: Machine Learning, Deep Learning, Database Systems, Cloud Computing, Cloud Security.</p>
+    </div>
+    <div class="edu-card reveal">
+      <span class="chip-date">2018 to 2022</span>
+      <h3>B.Tech., Computer Science</h3>
+      <div class="school">G. Narayanamma Institute of Technology and Science</div>
+      <p>Foundations in data structures, algorithms, databases, and software engineering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container">
+  <div class="contact reveal">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something <span class="grad-text">together.</span></h2>
+      <p>I'm looking for software engineering, AI engineering, and full-stack roles, remote or on-site. If you have an opportunity or just want to talk shop, I'd love to hear from you.</p>
+      <a href="Resume_Tejaswini.pdf" download class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Download resume
       </a>
     </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:tejaswininagandla21@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <div><small>Email</small><span>tejaswininagandla21@gmail.com</span></div>
+      </a>
+      <a class="contact-link" href="tel:6599105320">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><small>Phone</small><span>(659) 910-5320</span></div>
+      </a>
+      <a class="contact-link" href="https://github.com/NagandlaT" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <div><small>GitHub</small><span>github.com/NagandlaT</span></div>
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><small>Location</small><span>California · open to remote &amp; on-site</span></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- ABOUT -->
-<div class="container">
-  <section id="about">
-    <p class="section-label">About me</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a software developer and AI specialist who recently completed my M.S. in Computer Science at the University of Alabama at Birmingham. I work at the intersection of machine learning, data engineering, and cloud infrastructure — building systems that are both technically rigorous and genuinely impactful.</p>
-        <p>I've shipped production-ready RAG pipelines, real-time data streaming architectures, and AI-powered chatbots. I'm actively seeking opportunities where I can contribute from day one, grow fast, and solve hard problems with data.</p>
-      </div>
-      <div class="about-meta">
-        <div class="meta-item">
-          <div class="meta-label">Education</div>
-          <div class="meta-value">M.S. Computer Science<br><small>University of Alabama at Birmingham · 2024</small></div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-label">Experience</div>
-          <div class="meta-value">Software Developer @ IFANCA<br><small>AI Engineer @ Elanah.AI · 2024</small></div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-label">Focus areas</div>
-          <div class="meta-value">NLP · Machine Learning · Cloud · Data Engineering</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-label">Status</div>
-          <div class="meta-value" style="color: var(--teal-600);">Open to new opportunities</div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
+</main>
 
-<!-- PROJECTS -->
-<div class="container">
-  <section id="projects">
-    <p class="section-label">Selected projects</p>
-    <div class="projects-grid">
+<footer>© 2026 Tejaswini Nagandla</footer>
 
-      <div class="project-card">
-        <div class="project-tag">NLP · RAG · AWS</div>
-        <div class="project-title">AI-Powered HR Chatbot</div>
-        <div class="project-desc">Built with LangChain, LangGraph, FAISS &amp; BM25. Hybrid RAG pipeline with HuggingFace embeddings for accurate retrieval over SharePoint &amp; PDF documents. FastAPI backend with dynamic suggested questions.</div>
-        <div class="project-stat">↓ Reduced latency via API batching, filtering &amp; caching</div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">ML · Classification · Tableau</div>
-        <div class="project-title">Customer Churn Prediction</div>
-        <div class="project-desc">Logistic regression, decision trees &amp; neural networks optimised with grid search and cross-validation. ROC and precision-recall curves visualised in Tableau for retention strategy insights.</div>
-        <div class="project-stat">91.71% accuracy · 15% churn reduction</div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">Deep Learning · Computer Vision</div>
-        <div class="project-title">MRI Tumor Detection (U-Net)</div>
-        <div class="project-desc">Medical image segmentation using U-Net architecture. Applied normalization and resizing preprocessing to boost accuracy and reduce training overhead significantly.</div>
-        <div class="project-stat">90% detection accuracy · 15% faster training</div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">Spark · Kafka · AWS Redshift</div>
-        <div class="project-title">Smart City Data Pipeline</div>
-        <div class="project-desc">Real-time pipeline ingesting GPS, traffic &amp; weather data via Apache Kafka &amp; Spark. Dockerised for fault tolerance; catalogued with AWS Glue and queried via Athena.</div>
-        <div class="project-stat">Scalable distributed architecture</div>
-      </div>
-
-    </div>
-  </section>
-</div>
-
-<!-- SKILLS -->
-<div class="container">
-  <section id="skills">
-    <p class="section-label">Skills &amp; tools</p>
-    <div class="skills-groups">
-      <div class="skill-group">
-        <div class="skill-group-title">Languages</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">C</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">ML &amp; NLP</div>
-        <div class="skill-tags">
-          <span class="skill-tag">TensorFlow</span>
-          <span class="skill-tag">Keras</span>
-          <span class="skill-tag">Scikit-learn</span>
-          <span class="skill-tag">BERT</span>
-          <span class="skill-tag">GPT</span>
-          <span class="skill-tag">LangChain</span>
-          <span class="skill-tag">FAISS</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Cloud &amp; DevOps</div>
-        <div class="skill-tags">
-          <span class="skill-tag">AWS EC2</span>
-          <span class="skill-tag">S3</span>
-          <span class="skill-tag">Lambda</span>
-          <span class="skill-tag">SageMaker</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Kubernetes</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Data Engineering</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Apache Spark</span>
-          <span class="skill-tag">Kafka</span>
-          <span class="skill-tag">ETL Pipelines</span>
-          <span class="skill-tag">Pandas</span>
-          <span class="skill-tag">NumPy</span>
-          <span class="skill-tag">FastAPI</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Visualisation</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Tableau</span>
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">Matplotlib</span>
-          <span class="skill-tag">Seaborn</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Practices</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Agile</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">RAG</span>
-          <span class="skill-tag">Ethical AI</span>
-          <span class="skill-tag">Hallucination Detection</span>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- CONTACT -->
-<div class="container">
-  <section id="contact">
-    <p class="section-label">Contact</p>
-    <div class="contact-block">
-      <div>
-        <div class="contact-heading">Let's build<br>something <span>together.</span></div>
-        <p class="contact-sub">I'm actively seeking software developer and ML/AI roles — remote or on-site. If you have an opportunity or simply want to connect, I'd love to hear from you.</p>
-        <a href="Resume_Tejaswini.pdf" download class="btn btn-primary">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download resume
-        </a>
-      </div>
-      <div class="contact-links">
-
-        <a class="contact-link" href="mailto:tejaswininagandla21@gmail.com">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span class="contact-link-text">tejaswininagandla21@gmail.com</span>
-        </a>
-
-        <a class="contact-link" href="tel:6599105320">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span class="contact-link-text">(659) 910-5320</span>
-        </a>
-
-        <a class="contact-link" href="https://github.com/NagandlaT" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          <span class="contact-link-text">github.com/NagandlaT</span>
-        </a>
-
-        <div class="contact-link" style="cursor: default;">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          <span class="contact-link-text">Open to remote &amp; on-site roles</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-</div>
-
-<footer>
-  © 2026 Tejaswini Nagandla &nbsp;·&nbsp; Built with care
-</footer>
-
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>
